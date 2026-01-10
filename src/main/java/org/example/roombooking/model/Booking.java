@@ -1,51 +1,41 @@
 package org.example.roombooking.model;
 
+import org.bson.codecs.pojo.annotations.BsonId;
+import org.bson.codecs.pojo.annotations.BsonRepresentation;
+import org.bson.BsonType;
 import org.example.roombooking.rest.BookingRequest;
 
 import java.time.LocalDate;
 
 public class Booking {
-    private int id;
-    private Room room;
-    private int room_id;
+    @BsonId
+    @BsonRepresentation(BsonType.OBJECT_ID)
+    private String id;
+    private String room_id;
     private LocalDate date;
     private Byte start;
     private Byte end;
     private String username;
 
-    public Booking(Room room, LocalDate date, Byte start, Byte end) {
-        this.room = room;
-        this.date = date;
-        this.start = start;
-        this.end = end;
-    }
+    public Booking() {}
 
-    public Booking(BookingRequest req, Room room) {
+    public Booking(BookingRequest req) {
         this.room_id = req.roomId();
         this.username = req.username();
         this.date = LocalDate.parse(req.date());
         this.start = req.start();
         this.end = req.end();
-        this.room = room;
     }
 
     public int getId() {
         return id;
     }
 
-    public void setId() {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public Room getRoom() {
-        return room;
-    }
-
-    public void setRoom(Room room) {
-        this.room = room;
-    }
-
-    public int getRoom_id() {
+    public String getRoom_id() {
         return room_id;
     }
 
@@ -75,5 +65,13 @@ public class Booking {
 
     public void setEnd(Byte end) {
         this.end = end;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 }

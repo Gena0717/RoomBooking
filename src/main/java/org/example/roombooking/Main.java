@@ -1,6 +1,5 @@
 package org.example.roombooking;
 
-
 import org.example.roombooking.rest.RestHandler;
 
 public class Main {

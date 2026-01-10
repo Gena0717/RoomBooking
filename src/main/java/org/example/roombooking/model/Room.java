@@ -1,21 +1,22 @@
 package org.example.roombooking.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.bson.codecs.pojo.annotations.BsonId;
+import org.bson.codecs.pojo.annotations.BsonRepresentation;
+import org.bson.BsonType;
+import org.example.roombooking.rest.RoomRequest;
 
 public class Room {
-    private int id;
+    @BsonId
+    @BsonRepresentation(BsonType.OBJECT_ID)
+    private String id;
     private String name;
     private int capacity;
-    private List<Booking> bookingList;
 
     public Room() {}
 
-    public Room(int id, String name, int capacity) {
-        this.id = id;
-        this.name = name;
-        this.capacity = capacity;
-        bookingList = new ArrayList<>();
+    public Room(RoomRequest req) {
+        this.name = req.name();
+        this.capacity = req.capacity();
     }
 
     public int getId() {
@@ -40,13 +41,5 @@ public class Room {
 
     public void setCapacity (int capacity) {
         this.capacity = capacity;
-    }
-
-    public List<Booking> getBookingList() {
-        return bookingList;
-    }
-
-    public void addBooking(Booking booking) {
-        bookingList.add(booking);
     }
 }
