@@ -3,10 +3,13 @@ package org.example.roombooking.model;
 import org.bson.codecs.pojo.annotations.BsonId;
 import org.bson.codecs.pojo.annotations.BsonRepresentation;
 import org.bson.BsonType;
-import org.example.roombooking.rest.BookingRequest;
+import org.example.roombooking.records.BookingRequest;
 
 import java.time.LocalDate;
 
+/**
+ * Booking entity representing a room reservation with time slot
+ */
 public class Booking {
     @BsonId
     @BsonRepresentation(BsonType.OBJECT_ID)

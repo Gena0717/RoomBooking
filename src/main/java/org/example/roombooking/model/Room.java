@@ -3,8 +3,11 @@ package org.example.roombooking.model;
 import org.bson.codecs.pojo.annotations.BsonId;
 import org.bson.codecs.pojo.annotations.BsonRepresentation;
 import org.bson.BsonType;
-import org.example.roombooking.rest.RoomRequest;
+import org.example.roombooking.records.RoomRequest;
 
+/**
+ * Room entity representing a bookable room with capacity
+ */
 public class Room {
     @BsonId
     @BsonRepresentation(BsonType.OBJECT_ID)

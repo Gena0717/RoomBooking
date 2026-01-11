@@ -12,11 +12,18 @@ import org.bson.codecs.pojo.PojoCodecProvider;
 import org.example.roombooking.model.Booking;
 import org.example.roombooking.model.Room;
 
+/**
+ * MongoDB connection manager
+ */
 public final class MongoDB {
+    private static final MongoDB INSTANCE = new MongoDB();
     private final MongoClient client;
     private final CodecRegistry registry;
 
-    private MongoDB () {
+    /**
+     * Initializes MongoDB connection
+     */
+    private MongoDB() {
         ConnectionString cs = new ConnectionString(
                 getEnv("MONGO_URI")
         );
@@ -35,6 +42,9 @@ public final class MongoDB {
         Runtime.getRuntime().addShutdownHook(new Thread(client::close));
     }
 
+    /**
+     * Retrieves required environment variable
+     */
     private static String getEnv(String key) {
         String value = System.getenv(key);
         if (value == null || value.isBlank()) {
@@ -43,22 +53,30 @@ public final class MongoDB {
         return value;
     }
 
-    private static class Holder {
-        private static final MongoDB INSTANCE = new MongoDB();
-    }
-
+    /**
+     * Returns the singleton MongoDB instance
+     */
     public static MongoDB getInstance() {
-        return Holder.INSTANCE;
+        return INSTANCE;
     }
 
+    /**
+     * Returns the RoomBooking database
+     */
     public MongoDatabase getDatabase() {
         return this.client.getDatabase("RoomBooking");
     }
 
+    /**
+     * Returns the Room collection
+     */
     public MongoCollection<Room> getRoomCollection() {
         return getDatabase().getCollection("Room", Room.class);
     }
 
+    /**
+     * Returns the Booking collection
+     */
     public MongoCollection<Booking> getBookingCollection() {
         return getDatabase().getCollection("Booking", Booking.class);
     }

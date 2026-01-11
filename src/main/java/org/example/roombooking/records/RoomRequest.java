@@ -1,4 +1,4 @@
-package org.example.roombooking.rest;
+package org.example.roombooking.records;
 
 public record RoomRequest (String name, int capacity) {
 }

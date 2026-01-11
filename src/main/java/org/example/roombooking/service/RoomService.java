@@ -9,11 +9,14 @@ import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
 import org.example.roombooking.db.MongoDB;
 import org.example.roombooking.model.Room;
-import org.example.roombooking.rest.RoomRequest;
+import org.example.roombooking.records.RoomRequest;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Service for managing rooms
+ */
 public class RoomService {
 
     private final MongoCollection<Room> collection;
@@ -23,12 +26,18 @@ public class RoomService {
         this.collection = db.getRoomCollection();
     }
 
-    public List<Room> getAllRooms() {
+    /**
+     * Returns all rooms
+     */
+    public List<Room> getRooms() {
         List<Room> rooms = new ArrayList<>();
         collection.find().into(rooms);
         return rooms;
     }
 
+    /**
+     * Returns a room by ID
+     */
     public Room getRoomById(String id){
         if (!ObjectId.isValid(id)) {
             throw new BadRequestResponse("Invalid room id");
@@ -44,6 +53,9 @@ public class RoomService {
         return room;
     }
 
+    /**
+     * Creates a new room if it doesn't already exist
+     */
     public Room createRoomAndAddRoom(RoomRequest req) {
         if (roomExists(req)) {
             throw new ConflictResponse("Room already exists!");
@@ -53,6 +65,9 @@ public class RoomService {
         return room;
     }
 
+    /**
+     * Checks if a room with the given name already exists
+     */
     public boolean roomExists(RoomRequest req) {
         Bson filter = Filters.eq("name", req.name());
         return collection.find(filter).first() != null;
