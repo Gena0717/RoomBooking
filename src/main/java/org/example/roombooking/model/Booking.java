@@ -30,7 +30,7 @@ public class Booking {
         this.end = req.end();
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
@@ -42,9 +42,7 @@ public class Booking {
         return room_id;
     }
 
-    public void setRoom_id(int room_id) {
-        room.setId(room_id);
-    }
+    public void setRoom_id(String room_id) {this.room_id = room_id;}
 
     public LocalDate getDate() {
         return date;
